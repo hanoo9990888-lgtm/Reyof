@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 عيد ميلاد ريوف 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush:   #ffb3c6;
+    --rose:    #e8476a;
+    --peach:   #ffcba4;
+    --coral:   #ff7e5f;
+    --lavender:#c9a0e8;
+    --mint:    #a8edcc;
+    --cream:   #fff8f0;
+    --gold:    #d4955a;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    min-height: 100vh;
+    font-family: 'Tajawal', sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1a0a12;
+  }
+
+  /* ===== AURORA CANVAS ===== */
+  #bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ===== SAKURA PETALS ===== */
+  .sakura {
+    position: fixed;
+    top: -40px;
+    border-radius: 50% 0 50% 0;
+    pointer-events: none;
+    z-index: 2;
+    animation: sakuraFall linear infinite;
+  }
+  @keyframes sakuraFall {
+    0%   { transform: translateY(0) rotate(0deg) translateX(0) scale(1); opacity:0; }
+    10%  { opacity: 1; }
+    50%  { transform: translateY(45vh) rotate(200deg) translateX(50px) scale(0.9); }
+    90%  { opacity: 0.7; }
+    100% { transform: translateY(108vh) rotate(400deg) translateX(-40px) scale(0.6); opacity:0; }
+  }
+
+  /* ===== BUTTERFLIES ===== */
+  .butterfly {
+    position: fixed;
+    z-index: 3;
+    pointer-events: none;
+    animation: butterflyFly linear infinite;
+  }
+  .butterfly-body {
+    position: relative;
+    width: 28px; height: 20px;
+  }
+  .wing {
+    position: absolute;
+    width: 14px; height: 16px;
+    border-radius: 50% 50% 50% 0;
+    top: 0;
+    animation: wingFlap 0.25s ease-in-out infinite alternate;
+  }
+  .wing-l { left: 0;  transform-origin: right center; background: rgba(255,179,198,0.75); }
+  .wing-r { right: 0; transform-origin: left center;  background: rgba(201,160,232,0.75); transform: scaleX(-1); }
+  @keyframes wingFlap {
+    from { transform: scaleY(1) rotateY(0deg); }
+    to   { transform: scaleY(0.4) rotateY(60deg); }
+  }
+  .wing-r { animation: wingFlapR 0.25s ease-in-out infinite alternate; }
+  @keyframes wingFlapR {
+    from { transform: scaleX(-1) scaleY(1); }
+    to   { transform: scaleX(-1) scaleY(0.4); }
+  }
+  @keyframes butterflyFly {
+    0%   { transform: translate(0,0) rotate(0deg); }
+    25%  { transform: translate(60px,-40px) rotate(10deg); }
+    50%  { transform: translate(30px,-70px) rotate(-5deg); }
+    75%  { transform: translate(-30px,-40px) rotate(8deg); }
+    100% { transform: translate(0,0) rotate(0deg); }
+  }
+
+  /* ===== CONTAINER ===== */
+  .container {
+    position: relative;
+    z-index: 10;
+    padding: 24px;
+    max-width: 660px;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* ===== CARD ===== */
+  .card {
+    background: linear-gradient(160deg,
+      rgba(255,248,240,0.13) 0%,
+      rgba(255,200,220,0.11) 50%,
+      rgba(201,160,232,0.10) 100%
+    );
+    border: 1px solid rgba(255,179,198,0.35);
+    border-radius: 40px;
+    padding: 52px 44px 48px;
+    backdrop-filter: blur(22px);
+    box-shadow:
+      0 8px 64px rgba(232,71,106,0.18),
+      0 2px 120px rgba(201,160,232,0.12),
+      inset 0 1px 0 rgba(255,255,255,0.18);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse at 50% -10%, rgba(255,200,180,0.18) 0%, transparent 60%);
+    pointer-events:none;
+  }
+
+  /* Floral corner decorations */
+  .corner {
+    position: absolute;
+    font-size: 2.2rem;
+    opacity: 0.55;
+    animation: cornerSway 4s ease-in-out infinite;
+  }
+  .corner.tl { top: 18px; right: 22px; animation-delay: 0s; }
+  .corner.tr { top: 18px; left: 22px;  animation-delay: 0.7s; }
+  .corner.bl { bottom: 18px; right: 22px; animation-delay: 1.4s; }
+  .corner.br { bottom: 18px; left: 22px;  animation-delay: 2.1s; }
+  @keyframes cornerSway {
+    0%,100% { transform: rotate(-8deg) scale(1); }
+    50%      { transform: rotate(8deg) scale(1.15); }
+  }
+
+  /* ===== CROWN ===== */
+  .crown-row {
+    font-size: 3.2rem;
+    margin-bottom: 10px;
+    animation: crownBob 2.5s ease-in-out infinite;
+    display: block;
+  }
+  @keyframes crownBob {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50%      { transform: translateY(-10px) rotate(5deg); }
+  }
+
+  /* ===== FROM LABEL ===== */
+  .from-label {
+    font-size: 0.82rem;
+    color: rgba(255,200,180,0.75);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  /* ===== TITLE ===== */
+  .title-line {
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 700;
+    color: rgba(255,220,200,0.9);
+    margin-bottom: 2px;
+  }
+
+  .name-wrap {
+    position: relative;
+    display: inline-block;
+    margin: 4px 0 2px;
+  }
+  .name-main {
+    font-size: clamp(4.5rem, 14vw, 7.5rem);
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, #ffd6e0 0%, #ff9ab5 35%, #e8476a 65%, #c9a0e8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    animation: nameShimmer 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 24px rgba(232,71,106,0.5));
+  }
+  @keyframes nameShimmer {
+    0%,100% { filter: drop-shadow(0 0 18px rgba(232,71,106,0.45)); }
+    50%      { filter: drop-shadow(0 0 45px rgba(232,71,106,0.85)); }
+  }
+
+  .age-ribbon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(232,71,106,0.75), rgba(201,160,232,0.75));
+    border: 1px solid rgba(255,179,198,0.4);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 7px 26px;
+    border-radius: 50px;
+    margin: 16px 0 28px;
+    box-shadow: 0 4px 22px rgba(232,71,106,0.4);
+    animation: ribbonPulse 3s ease-in-out infinite;
+  }
+  @keyframes ribbonPulse {
+    0%,100% { transform: scale(1); box-shadow: 0 4px 22px rgba(232,71,106,0.4); }
+    50%      { transform: scale(1.04); box-shadow: 0 6px 36px rgba(232,71,106,0.65); }
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 26px;
+    color: rgba(255,179,198,0.5);
+    font-size: 1rem;
+  }
+  .divider::before,.divider::after {
+    content:'';
+    flex:1;
+    height:1px;
+    background: linear-gradient(to right, transparent, rgba(255,179,198,0.5), transparent);
+  }
+
+  /* ===== COUNTDOWN ===== */
+  .cd-label {
+    font-size: 0.85rem;
+    color: rgba(201,160,232,0.85);
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+  }
+
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .unit {
+    background: linear-gradient(145deg, rgba(255,179,198,0.15), rgba(201,160,232,0.12));
+    border: 1px solid rgba(255,179,198,0.28);
+    border-radius: 20px;
+    padding: 18px 8px 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .unit::after {
+    content:'';
+    position:absolute; top:0; left:0; right:0;
+    height:1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  }
+
+  .unit-number {
+    font-size: clamp(1.8rem,5vw,2.9rem);
+    font-weight: 900;
+    color: #fff;
+    display: block;
+    line-height: 1;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), color 0.3s;
+  }
+  .unit-number.tick { transform: scale(1.3); color: var(--blush); }
+
+  .unit-label {
+    font-size: 0.7rem;
+    color: rgba(201,160,232,0.8);
+    letter-spacing: 1.5px;
+    margin-top: 6px;
+    display: block;
+  }
+
+  .date-hint {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1px;
+    margin-top: 6px;
+  }
+
+  /* ===== BIRTHDAY SECTION ===== */
+  #birthday-section { display:none; }
+
+  .birthday-msg {
+    font-size: clamp(1rem,2.8vw,1.22rem);
+    color: rgba(255,240,235,0.9);
+    line-height: 2.1;
+    margin-bottom: 24px;
+    text-shadow: 0 0 18px rgba(232,71,106,0.2);
+  }
+
+  .flowers-row {
+    font-size: 2rem;
+    margin: 18px 0;
+    letter-spacing: 4px;
+  }
+
+  .from-sig {
+    font-size: 1.05rem;
+    color: var(--blush);
+    font-weight: 700;
+  }
+
+  /* ===== MUSIC BTN ===== */
+  #music-btn {
+    position:fixed; bottom:24px; left:24px;
+    background: linear-gradient(135deg,rgba(232,71,106,0.35),rgba(201,160,232,0.35));
+    border: 1px solid rgba(255,179,198,0.45);
+    color:white; font-size:1.5rem;
+    width:52px; height:52px; border-radius:50%;
+    cursor:pointer; z-index:100;
+    backdrop-filter:blur(8px);
+    transition:all 0.3s;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 4px 18px rgba(232,71,106,0.3);
+  }
+  #music-btn:hover { transform:scale(1.12); }
+
+  /* ===== CONFETTI ===== */
+  .cp {
+    position:fixed; top:-12px;
+    z-index:200; pointer-events:none;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<audio id="birthday-audio" src="song.mp3" loop></audio>
+
+<div class="container">
+  <div class="card">
+
+    <div class="corner tl">🌸</div>
+    <div class="corner tr">🌺</div>
+    <div class="corner bl">🌷</div>
+    <div class="corner br">🌸</div>
+
+    <span class="crown-row">👑</span>
+
+    <div class="from-label">إهداء من أريام 🎀</div>
+
+    <div class="title-line">عيد ميلاد الأميرة</div>
+    <div class="name-wrap">
+      <span class="name-main">ريوف</span>
+    </div>
+
+    <div class="age-ribbon">🌸 واحد وعشرون عاماً من الجمال 🌸</div>
+
+    <div class="divider">❀ ❀ ❀</div>
+
+    <!-- COUNTDOWN -->
+    <div id="countdown-section">
+      <div class="cd-label">🌷 اللحظة المميزة على وشك تجي</div>
+      <div class="countdown">
+        <div class="unit">
+          <span class="unit-number" id="days">00</span>
+          <span class="unit-label">أيام</span>
+        </div>
+        <div class="unit">
+          <span class="unit-number" id="hours">00</span>
+          <span class="unit-label">ساعات</span>
+        </div>
+        <div class="unit">
+          <span class="unit-number" id="minutes">00</span>
+          <span class="unit-label">دقائق</span>
+        </div>
+        <div class="unit">
+          <span class="unit-number" id="seconds">00</span>
+          <span class="unit-label">ثواني</span>
+        </div>
+      </div>
+      <div class="date-hint">📅 7 مايو 2026 · الساعة 12:00 صباحاً</div>
+    </div>
+
+    <!-- BIRTHDAY -->
+    <div id="birthday-section">
+      <div class="flowers-row">🌸 🌺 🌷 🌻 🌸</div>
+      <p class="birthday-msg">
+        كل عام وأنتِ أجمل وأسعد يا ريوف 🌸<br>
+        واحد وعشرون عاماً من البهجة والحب 💕<br>
+        ربي يسعدكِ ويرزقكِ كل ما تتمنين 🌷<br>
+        أنتِ تستحقين كل شيء جميل في هذي الدنيا ✨<br>
+        يا أغلى وأحلى وأجمل صديقة 🎀
+      </p>
+      <div class="flowers-row">🦋 💐 🎂 💐 🦋</div>
+      <div class="from-sig">بكل المحبة، أريام 🌹</div>
+    </div>
+
+  </div>
+</div>
+
+<button id="music-btn">🎵</button>
+
+<script>
+// ===========================
+// AURORA BACKGROUND
+// ===========================
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+
+function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+resize(); addEventListener('resize', resize);
+
+const orbs = Array.from({length:7}, (_,i) => ({
+  x: Math.random() * innerWidth,
+  y: Math.random() * innerHeight,
+  r: 180 + Math.random() * 260,
+  vx: (Math.random()-0.5)*0.4,
+  vy: (Math.random()-0.5)*0.4,
+  hue: [340,310,20,280,350,0,290][i],
+  phase: Math.random()*Math.PI*2
+}));
+
+function drawBg(t) {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  // deep background
+  const bg = ctx.createRadialGradient(canvas.width/2,canvas.height/2,0, canvas.width/2,canvas.height/2,canvas.width);
+  bg.addColorStop(0, '#2a0d1a');
+  bg.addColorStop(1, '#0f0508');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  orbs.forEach(o => {
+    o.x += o.vx; o.y += o.vy;
+    if(o.x < -o.r) o.x = canvas.width + o.r;
+    if(o.x > canvas.width + o.r) o.x = -o.r;
+    if(o.y < -o.r) o.y = canvas.height + o.r;
+    if(o.y > canvas.height + o.r) o.y = -o.r;
+
+    const pulse = 0.85 + 0.15 * Math.sin(o.phase + t*0.4);
+    const grad = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r * pulse);
+    grad.addColorStop(0, `hsla(${o.hue},80%,65%,0.22)`);
+    grad.addColorStop(0.5,`hsla(${o.hue},70%,50%,0.08)`);
+    grad.addColorStop(1, 'transparent');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(o.x, o.y, o.r * pulse, 0, Math.PI*2);
+    ctx.fill();
+  });
+
+  // floating sparkles
+  for(let i=0;i<6;i++){
+    const sx = (Math.sin(t*0.3 + i*1.1)+1)/2 * canvas.width;
+    const sy = (Math.cos(t*0.2 + i*0.9)+1)/2 * canvas.height;
+    ctx.beginPath();
+    ctx.arc(sx, sy, 1.2, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(255,200,220,${0.3+0.3*Math.sin(t+i)})`;
+    ctx.fill();
+  }
+}
+
+requestAnimationFrame(function loop(ts){
+  drawBg(ts/1000);
+  requestAnimationFrame(loop);
+});
+
+// ===========================
+// SAKURA PETALS
+// ===========================
+const petalPalette = [
+  'rgba(255,182,193,0.8)','rgba(255,160,180,0.7)',
+  'rgba(230,130,160,0.7)','rgba(255,210,220,0.8)',
+  'rgba(220,180,230,0.7)','rgba(255,200,210,0.75)'
+];
+for(let i=0;i<22;i++){
+  const p = document.createElement('div');
+  p.className='sakura';
+  const sz = 8 + Math.random()*14;
+  p.style.cssText=`
+    left:${Math.random()*100}vw;
+    width:${sz}px; height:${sz}px;
+    background:${petalPalette[Math.floor(Math.random()*petalPalette.length)]};
+    animation-duration:${9+Math.random()*10}s;
+    animation-delay:${Math.random()*8}s;
+    filter: blur(0.4px);
+  `;
+  document.body.appendChild(p);
+}
+
+// ===========================
+// CSS BUTTERFLIES
+// ===========================
+for(let i=0;i<4;i++){
+  const b = document.createElement('div');
+  b.className='butterfly';
+  b.style.cssText=`
+    left:${10+Math.random()*80}vw;
+    top:${10+Math.random()*50}vh;
+    animation-duration:${8+Math.random()*8}s;
+    animation-delay:${Math.random()*4}s;
+  `;
+  b.innerHTML=`<div class="butterfly-body"><div class="wing wing-l"></div><div class="wing wing-r"></div></div>`;
+  document.body.appendChild(b);
+}
+
+// ===========================
+// COUNTDOWN
+// ===========================
+function pad(n){ return String(n).padStart(2,'0'); }
+
+const target = new Date(2026, 4, 7, 0, 0, 0); // May 7, 2026
+
+function tick(){
+  const now = new Date();
+  const diff = target - now;
+
+  if(diff <= 0){
+    document.getElementById('countdown-section').style.display='none';
+    document.getElementById('birthday-section').style.display='block';
+    launchParty();
+    return;
+  }
+
+  const days    = Math.floor(diff/(1000*60*60*24));
+  const hours   = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const minutes = Math.floor((diff%(1000*60*60))/(1000*60));
+  const seconds = Math.floor((diff%(1000*60))/1000);
+
+  function update(id,val){
+    const el = document.getElementById(id);
+    const v = pad(val);
+    if(el.textContent !== v){
+      el.textContent = v;
+      el.classList.add('tick');
+      setTimeout(()=>el.classList.remove('tick'),280);
+    }
+  }
+  update('days',days); update('hours',hours);
+  update('minutes',minutes); update('seconds',seconds);
+}
+tick();
+setInterval(tick,1000);
+
+// ===========================
+// PARTY
+// ===========================
+let partied = false;
+function launchParty(){
+  if(partied) return; partied=true;
+  setTimeout(()=>{ audio.play(); musicBtn.textContent='🎶'; },500);
+  const cols=['#ffb3c6','#e8476a','#c9a0e8','#ffcba4','#ff7e5f','#ffd6e0','#a78bfa','#fbbf24'];
+  for(let i=0;i<130;i++) confetti(cols[Math.floor(Math.random()*cols.length)], i*16);
+}
+
+function confetti(color, delay){
+  const el = document.createElement('div');
+  el.className='cp';
+  const sz = 8+Math.random()*8;
+  el.style.cssText=`width:${sz}px;height:${sz}px;background:${color};border-radius:${Math.random()>.5?'50%':'3px'};left:${Math.random()*100}vw;opacity:0;`;
+  document.body.appendChild(el);
+  setTimeout(()=>{
+    const dur=2000+Math.random()*2200;
+    el.style.transition=`all ${dur}ms cubic-bezier(.25,.46,.45,.94)`;
+    el.style.opacity='1';
+    setTimeout(()=>{
+      el.style.top=(70+Math.random()*55)+'vh';
+      el.style.left=(parseFloat(el.style.left)+(Math.random()-.5)*300)+'px';
+      el.style.transform=`rotate(${Math.random()*720}deg)`;
+      el.style.opacity='0';
+    },60);
+    setTimeout(()=>el.remove(), dur+300);
+  },delay);
+}
+
+// ===========================
+// MUSIC
+// ===========================
+const audio = document.getElementById('birthday-audio');
+const musicBtn = document.getElementById('music-btn');
+musicBtn.addEventListener('click',()=>{
+  if(audio.paused){ audio.play(); musicBtn.textContent='🎶'; }
+  else { audio.pause(); musicBtn.textContent='🎵'; }
+});
+</script>
+</body>
+</html>
